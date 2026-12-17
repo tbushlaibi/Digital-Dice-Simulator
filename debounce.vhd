@@ -15,8 +15,9 @@ begin
     begin
         if rising_edge(clk) then
             if btn = '1' then
-                btn_counter <= btn_counter + 1;
-                if btn_counter = 100000 then
+                if btn_counter < 100000 then
+                    btn_counter <= btn_counter + 1;
+                else
                     btn_stable <= '1';
                 end if;
             else
